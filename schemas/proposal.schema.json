@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/AvaPrime/codessa-cix/schemas/proposal.schema.json",
+  "title": "Proposal",
+  "description": "A claimed transition produced by a model, adapter, or human. It is not a commit.",
+  "type": "object",
+  "additionalProperties": true,
+  "required": [
+    "producer",
+    "claimed_transition",
+    "evidence_ids",
+    "authority_claim"
+  ],
+  "properties": {
+    "producer": {
+      "description": "Who wrote it \u2014 never the authority"
+    },
+    "claimed_transition": {
+      "description": "What the producer wants the world to become"
+    },
+    "evidence_ids": {
+      "description": "What the claim stands on"
+    },
+    "authority_claim": {
+      "description": "Must be none for models"
+    }
+  },
+  "x-cix": {
+    "status": "frozen",
+    "invariant": "A proposal that claims authority is rejected before it is read."
+  }
+}

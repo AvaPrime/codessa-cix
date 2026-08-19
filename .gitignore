@@ -1,0 +1,42 @@
+# Dependencies
+node_modules/
+.node_modules.lock
+
+# Build / generated
+.tanstack/
+.vercel/
+dist/
+.output/
+.nitro/
+.cache/
+
+# Secrets — never commit
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+id_rsa
+id_ed25519
+credentials.json
+*-credentials.json
+
+# Sandbox contract — not CIX
+AGENTS.md
+.grok/
+.project_id
+artifacts/
+screenshots/*.png
+!screenshots/.gitkeep
+
+# Editor / OS
+.DS_Store
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Logs
+*.log
+npm-debug.log*

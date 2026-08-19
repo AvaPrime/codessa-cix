@@ -1,0 +1,25 @@
+{
+  "id": "event",
+  "title": "Event",
+  "status": "frozen",
+  "statement": "Append-only, content-addressed, causally chained. The ledger is the memory of the exchange.",
+  "fields": [
+    {
+      "name": "seq",
+      "meaning": "Monotonic per exchange"
+    },
+    {
+      "name": "kind",
+      "meaning": "Closed vocabulary of exchange verbs"
+    },
+    {
+      "name": "prev_hash",
+      "meaning": "Hash of the prior event, or null at genesis"
+    },
+    {
+      "name": "hash",
+      "meaning": "Digest of seq + kind + prev + payload"
+    }
+  ],
+  "invariant": "Events are never updated. Correction is a new event. Sealed \u2260 committed."
+}

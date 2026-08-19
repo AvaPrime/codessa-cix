@@ -1,0 +1,25 @@
+{
+  "id": "decision",
+  "title": "Decision",
+  "status": "frozen",
+  "statement": "Admit, reject, or defer. Issued only by MCGL. An admit is not a write and not a commit.",
+  "fields": [
+    {
+      "name": "authority",
+      "meaning": "Always mcgl"
+    },
+    {
+      "name": "verdict",
+      "meaning": "admit | reject | defer"
+    },
+    {
+      "name": "rule",
+      "meaning": "The frozen rule that fired"
+    },
+    {
+      "name": "reason",
+      "meaning": "Human-readable application of the rule"
+    }
+  ],
+  "invariant": "If authority is not mcgl, the object is not a decision."
+}

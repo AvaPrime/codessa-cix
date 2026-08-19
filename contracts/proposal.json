@@ -1,0 +1,25 @@
+{
+  "id": "proposal",
+  "title": "Proposal",
+  "status": "frozen",
+  "statement": "A claimed transition produced by a model, adapter, or human. It is not a commit.",
+  "fields": [
+    {
+      "name": "producer",
+      "meaning": "Who wrote it \u2014 never the authority"
+    },
+    {
+      "name": "claimed_transition",
+      "meaning": "What the producer wants the world to become"
+    },
+    {
+      "name": "evidence_ids",
+      "meaning": "What the claim stands on"
+    },
+    {
+      "name": "authority_claim",
+      "meaning": "Must be none for models"
+    }
+  ],
+  "invariant": "A proposal that claims authority is rejected before it is read."
+}

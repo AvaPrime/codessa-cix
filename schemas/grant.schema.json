@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/AvaPrime/codessa-cix/schemas/grant.schema.json",
+  "title": "Grant",
+  "description": "A bounded authorization minted by MCGL after an admit. A later write presents the grant. CIX does not remember that it meant to write.",
+  "type": "object",
+  "additionalProperties": true,
+  "required": [
+    "decision_id",
+    "allows",
+    "artifact_ref",
+    "participant_id",
+    "consumed",
+    "expires_at"
+  ],
+  "properties": {
+    "decision_id": {
+      "description": "The admit that minted this token"
+    },
+    "allows": {
+      "description": "Exact capabilities in scope. Nothing else."
+    },
+    "artifact_ref": {
+      "description": "The only artifact this grant may touch"
+    },
+    "participant_id": {
+      "description": "The only identity that may present it"
+    },
+    "consumed": {
+      "description": "Single use. Spent after one authorized write."
+    },
+    "expires_at": {
+      "description": "Time-bound. Dead grants authorize nothing."
+    }
+  },
+  "x-cix": {
+    "status": "frozen",
+    "invariant": "An admitted review is not a merge. repository.commit is never in a review grant."
+  }
+}

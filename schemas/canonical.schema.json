@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/AvaPrime/codessa-cix/schemas/canonical.schema.json",
+  "title": "Canonical state",
+  "description": "Only MCGL commits. On this slice the only lawful commit is knowledge: an admitted correction is outstanding. Source does not move.",
+  "type": "object",
+  "additionalProperties": true,
+  "required": [
+    "kind",
+    "statement",
+    "grant_id",
+    "hash"
+  ],
+  "properties": {
+    "kind": {
+      "description": "knowledge \u2014 never source.mutation on this slice"
+    },
+    "statement": {
+      "description": "The fact now in the kernel"
+    },
+    "grant_id": {
+      "description": "The spent grant that authorized the projection"
+    },
+    "hash": {
+      "description": "Digest of the statement"
+    }
+  },
+  "x-cix": {
+    "status": "frozen",
+    "invariant": "state.committed is the only verb that changes canonical state. exchange.sealed is not that verb."
+  }
+}

@@ -1,0 +1,275 @@
+{
+  "status": "frozen",
+  "contracts": [
+    {
+      "id": "capability",
+      "title": "Capability",
+      "status": "frozen",
+      "statement": "A named operation a participant may request. Providers are not the primitive. Capabilities are.",
+      "fields": [
+        {
+          "name": "id",
+          "meaning": "Stable name, e.g. architectural_review"
+        },
+        {
+          "name": "kind",
+          "meaning": "reason | artifact | knowledge | event | compose"
+        },
+        {
+          "name": "resolves_to",
+          "meaning": "Adapters that may fulfill it"
+        },
+        {
+          "name": "writes",
+          "meaning": "Whether fulfillment mutates a substrate"
+        },
+        {
+          "name": "requires_decision",
+          "meaning": "Write capabilities need a prior MCGL admit"
+        }
+      ],
+      "invariant": "request_capability(capability, artifact, constraints, evidence_policy) \u2014 never ask_grok()."
+    },
+    {
+      "id": "intent",
+      "title": "Intent",
+      "status": "frozen",
+      "statement": "An authorized participant requested capability X against artifact Y under contract Z.",
+      "fields": [
+        {
+          "name": "participant",
+          "meaning": "Verified identity, not a model name"
+        },
+        {
+          "name": "capability",
+          "meaning": "Registry id, not a vendor"
+        },
+        {
+          "name": "artifact",
+          "meaning": "Substrate + ref, optional"
+        },
+        {
+          "name": "contract",
+          "meaning": "Which frozen contract governs the request"
+        },
+        {
+          "name": "evidence_policy",
+          "meaning": "Minimum trust class the kernel will accept"
+        },
+        {
+          "name": "access",
+          "meaning": "mcp | api | sdk | ui \u2014 the edge, not the authority"
+        }
+      ],
+      "invariant": "CIX does not know this as ChatGPT asking Grok. It knows a capability request."
+    },
+    {
+      "id": "evidence",
+      "title": "Evidence",
+      "status": "frozen",
+      "statement": "A hashed, sourced envelope. Provenance is not optional. Trust is classified, never assumed.",
+      "fields": [
+        {
+          "name": "source",
+          "meaning": "adapter | model | kernel | human, plus name"
+        },
+        {
+          "name": "hash",
+          "meaning": "Canonical digest of the payload"
+        },
+        {
+          "name": "trust",
+          "meaning": "claimed < observed < attested"
+        },
+        {
+          "name": "artifact_ref",
+          "meaning": "What this evidence is about"
+        },
+        {
+          "name": "payload",
+          "meaning": "The recorded observation, not the decision"
+        }
+      ],
+      "invariant": "Unattested evidence cannot cross the ECL gate."
+    },
+    {
+      "id": "proposal",
+      "title": "Proposal",
+      "status": "frozen",
+      "statement": "A claimed transition produced by a model, adapter, or human. It is not a commit.",
+      "fields": [
+        {
+          "name": "producer",
+          "meaning": "Who wrote it \u2014 never the authority"
+        },
+        {
+          "name": "claimed_transition",
+          "meaning": "What the producer wants the world to become"
+        },
+        {
+          "name": "evidence_ids",
+          "meaning": "What the claim stands on"
+        },
+        {
+          "name": "authority_claim",
+          "meaning": "Must be none for models"
+        }
+      ],
+      "invariant": "A proposal that claims authority is rejected before it is read."
+    },
+    {
+      "id": "decision",
+      "title": "Decision",
+      "status": "frozen",
+      "statement": "Admit, reject, or defer. Issued only by MCGL. An admit is not a write and not a commit.",
+      "fields": [
+        {
+          "name": "authority",
+          "meaning": "Always mcgl"
+        },
+        {
+          "name": "verdict",
+          "meaning": "admit | reject | defer"
+        },
+        {
+          "name": "rule",
+          "meaning": "The frozen rule that fired"
+        },
+        {
+          "name": "reason",
+          "meaning": "Human-readable application of the rule"
+        }
+      ],
+      "invariant": "If authority is not mcgl, the object is not a decision."
+    },
+    {
+      "id": "grant",
+      "title": "Grant",
+      "status": "frozen",
+      "statement": "A bounded authorization minted by MCGL after an admit. A later write presents the grant. CIX does not remember that it meant to write.",
+      "fields": [
+        {
+          "name": "decision_id",
+          "meaning": "The admit that minted this token"
+        },
+        {
+          "name": "allows",
+          "meaning": "Exact capabilities in scope. Nothing else."
+        },
+        {
+          "name": "artifact_ref",
+          "meaning": "The only artifact this grant may touch"
+        },
+        {
+          "name": "participant_id",
+          "meaning": "The only identity that may present it"
+        },
+        {
+          "name": "consumed",
+          "meaning": "Single use. Spent after one authorized write."
+        },
+        {
+          "name": "expires_at",
+          "meaning": "Time-bound. Dead grants authorize nothing."
+        }
+      ],
+      "invariant": "An admitted review is not a merge. repository.commit is never in a review grant."
+    },
+    {
+      "id": "artifact",
+      "title": "Artifact",
+      "status": "frozen",
+      "statement": "Versioned, hashed, never silently mutated. AIs produce proposals against artifacts. They do not own them.",
+      "fields": [
+        {
+          "name": "ref",
+          "meaning": "Stable locator on a substrate"
+        },
+        {
+          "name": "hash",
+          "meaning": "Content digest at this version"
+        },
+        {
+          "name": "status",
+          "meaning": "proposal | committed | rejected"
+        }
+      ],
+      "invariant": "A projection is not canonical state."
+    },
+    {
+      "id": "event",
+      "title": "Event",
+      "status": "frozen",
+      "statement": "Append-only, content-addressed, causally chained. The ledger is the memory of the exchange.",
+      "fields": [
+        {
+          "name": "seq",
+          "meaning": "Monotonic per exchange"
+        },
+        {
+          "name": "kind",
+          "meaning": "Closed vocabulary of exchange verbs"
+        },
+        {
+          "name": "prev_hash",
+          "meaning": "Hash of the prior event, or null at genesis"
+        },
+        {
+          "name": "hash",
+          "meaning": "Digest of seq + kind + prev + payload"
+        }
+      ],
+      "invariant": "Events are never updated. Correction is a new event. Sealed \u2260 committed."
+    },
+    {
+      "id": "reflection",
+      "title": "Reflection",
+      "status": "frozen",
+      "statement": "CRGF reads an inbound substrate event against the grant and the contracts. It recommends. It never commits.",
+      "fields": [
+        {
+          "name": "inbound_kind",
+          "meaning": "What the substrate claims happened"
+        },
+        {
+          "name": "observation",
+          "meaning": "What the echo actually is"
+        },
+        {
+          "name": "does_not",
+          "meaning": "The authority CRGF refuses to grant the substrate"
+        },
+        {
+          "name": "recommends",
+          "meaning": "commit_knowledge | seal_only | reject"
+        }
+      ],
+      "invariant": "GitHub may confirm a projection. GitHub may not govern Codessa."
+    },
+    {
+      "id": "canonical",
+      "title": "Canonical state",
+      "status": "frozen",
+      "statement": "Only MCGL commits. On this slice the only lawful commit is knowledge: an admitted correction is outstanding. Source does not move.",
+      "fields": [
+        {
+          "name": "kind",
+          "meaning": "knowledge \u2014 never source.mutation on this slice"
+        },
+        {
+          "name": "statement",
+          "meaning": "The fact now in the kernel"
+        },
+        {
+          "name": "grant_id",
+          "meaning": "The spent grant that authorized the projection"
+        },
+        {
+          "name": "hash",
+          "meaning": "Digest of the statement"
+        }
+      ],
+      "invariant": "state.committed is the only verb that changes canonical state. exchange.sealed is not that verb."
+    }
+  ]
+}

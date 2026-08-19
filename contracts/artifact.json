@@ -1,0 +1,21 @@
+{
+  "id": "artifact",
+  "title": "Artifact",
+  "status": "frozen",
+  "statement": "Versioned, hashed, never silently mutated. AIs produce proposals against artifacts. They do not own them.",
+  "fields": [
+    {
+      "name": "ref",
+      "meaning": "Stable locator on a substrate"
+    },
+    {
+      "name": "hash",
+      "meaning": "Content digest at this version"
+    },
+    {
+      "name": "status",
+      "meaning": "proposal | committed | rejected"
+    }
+  ],
+  "invariant": "A projection is not canonical state."
+}

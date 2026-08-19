@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/AvaPrime/codessa-cix/schemas/reflection.schema.json",
+  "title": "Reflection",
+  "description": "CRGF reads an inbound substrate event against the grant and the contracts. It recommends. It never commits.",
+  "type": "object",
+  "additionalProperties": true,
+  "required": [
+    "inbound_kind",
+    "observation",
+    "does_not",
+    "recommends"
+  ],
+  "properties": {
+    "inbound_kind": {
+      "description": "What the substrate claims happened"
+    },
+    "observation": {
+      "description": "What the echo actually is"
+    },
+    "does_not": {
+      "description": "The authority CRGF refuses to grant the substrate"
+    },
+    "recommends": {
+      "description": "commit_knowledge | seal_only | reject"
+    }
+  },
+  "x-cix": {
+    "status": "frozen",
+    "invariant": "GitHub may confirm a projection. GitHub may not govern Codessa."
+  }
+}

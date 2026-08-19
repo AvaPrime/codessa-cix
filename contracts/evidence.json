@@ -1,0 +1,29 @@
+{
+  "id": "evidence",
+  "title": "Evidence",
+  "status": "frozen",
+  "statement": "A hashed, sourced envelope. Provenance is not optional. Trust is classified, never assumed.",
+  "fields": [
+    {
+      "name": "source",
+      "meaning": "adapter | model | kernel | human, plus name"
+    },
+    {
+      "name": "hash",
+      "meaning": "Canonical digest of the payload"
+    },
+    {
+      "name": "trust",
+      "meaning": "claimed < observed < attested"
+    },
+    {
+      "name": "artifact_ref",
+      "meaning": "What this evidence is about"
+    },
+    {
+      "name": "payload",
+      "meaning": "The recorded observation, not the decision"
+    }
+  ],
+  "invariant": "Unattested evidence cannot cross the ECL gate."
+}

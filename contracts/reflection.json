@@ -1,0 +1,25 @@
+{
+  "id": "reflection",
+  "title": "Reflection",
+  "status": "frozen",
+  "statement": "CRGF reads an inbound substrate event against the grant and the contracts. It recommends. It never commits.",
+  "fields": [
+    {
+      "name": "inbound_kind",
+      "meaning": "What the substrate claims happened"
+    },
+    {
+      "name": "observation",
+      "meaning": "What the echo actually is"
+    },
+    {
+      "name": "does_not",
+      "meaning": "The authority CRGF refuses to grant the substrate"
+    },
+    {
+      "name": "recommends",
+      "meaning": "commit_knowledge | seal_only | reject"
+    }
+  ],
+  "invariant": "GitHub may confirm a projection. GitHub may not govern Codessa."
+}

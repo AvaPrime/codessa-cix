@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/AvaPrime/codessa-cix/schemas/decision.schema.json",
+  "title": "Decision",
+  "description": "Admit, reject, or defer. Issued only by MCGL. An admit is not a write and not a commit.",
+  "type": "object",
+  "additionalProperties": true,
+  "required": [
+    "authority",
+    "verdict",
+    "rule",
+    "reason"
+  ],
+  "properties": {
+    "authority": {
+      "description": "Always mcgl"
+    },
+    "verdict": {
+      "description": "admit | reject | defer"
+    },
+    "rule": {
+      "description": "The frozen rule that fired"
+    },
+    "reason": {
+      "description": "Human-readable application of the rule"
+    }
+  },
+  "x-cix": {
+    "status": "frozen",
+    "invariant": "If authority is not mcgl, the object is not a decision."
+  }
+}

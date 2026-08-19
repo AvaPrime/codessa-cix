@@ -1,0 +1,33 @@
+{
+  "id": "intent",
+  "title": "Intent",
+  "status": "frozen",
+  "statement": "An authorized participant requested capability X against artifact Y under contract Z.",
+  "fields": [
+    {
+      "name": "participant",
+      "meaning": "Verified identity, not a model name"
+    },
+    {
+      "name": "capability",
+      "meaning": "Registry id, not a vendor"
+    },
+    {
+      "name": "artifact",
+      "meaning": "Substrate + ref, optional"
+    },
+    {
+      "name": "contract",
+      "meaning": "Which frozen contract governs the request"
+    },
+    {
+      "name": "evidence_policy",
+      "meaning": "Minimum trust class the kernel will accept"
+    },
+    {
+      "name": "access",
+      "meaning": "mcp | api | sdk | ui \u2014 the edge, not the authority"
+    }
+  ],
+  "invariant": "CIX does not know this as ChatGPT asking Grok. It knows a capability request."
+}

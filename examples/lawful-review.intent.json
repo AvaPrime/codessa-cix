@@ -1,0 +1,22 @@
+{
+  "participant": {
+    "kind": "human",
+    "label": "participant"
+  },
+  "capability": "architectural_review",
+  "artifact": {
+    "substrate": "github",
+    "ref": "codessa/kernel@7f3a1c2e"
+  },
+  "contract": "intent",
+  "constraints": {
+    "producer": "grok",
+    "independent": "true"
+  },
+  "evidence_policy": {
+    "min_trust": "claimed",
+    "require_independent": false
+  },
+  "access": "ui",
+  "note": "Investigate why the repository violates the contract and propose a correction."
+}

@@ -1,0 +1,29 @@
+{
+  "id": "capability",
+  "title": "Capability",
+  "status": "frozen",
+  "statement": "A named operation a participant may request. Providers are not the primitive. Capabilities are.",
+  "fields": [
+    {
+      "name": "id",
+      "meaning": "Stable name, e.g. architectural_review"
+    },
+    {
+      "name": "kind",
+      "meaning": "reason | artifact | knowledge | event | compose"
+    },
+    {
+      "name": "resolves_to",
+      "meaning": "Adapters that may fulfill it"
+    },
+    {
+      "name": "writes",
+      "meaning": "Whether fulfillment mutates a substrate"
+    },
+    {
+      "name": "requires_decision",
+      "meaning": "Write capabilities need a prior MCGL admit"
+    }
+  ],
+  "invariant": "request_capability(capability, artifact, constraints, evidence_policy) \u2014 never ask_grok()."
+}

@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/AvaPrime/codessa-cix/schemas/capability.schema.json",
+  "title": "Capability",
+  "description": "A named operation a participant may request. Providers are not the primitive. Capabilities are.",
+  "type": "object",
+  "additionalProperties": true,
+  "required": [
+    "id",
+    "kind",
+    "resolves_to",
+    "writes",
+    "requires_decision"
+  ],
+  "properties": {
+    "id": {
+      "description": "Stable name, e.g. architectural_review"
+    },
+    "kind": {
+      "description": "reason | artifact | knowledge | event | compose"
+    },
+    "resolves_to": {
+      "description": "Adapters that may fulfill it"
+    },
+    "writes": {
+      "description": "Whether fulfillment mutates a substrate"
+    },
+    "requires_decision": {
+      "description": "Write capabilities need a prior MCGL admit"
+    }
+  },
+  "x-cix": {
+    "status": "frozen",
+    "invariant": "request_capability(capability, artifact, constraints, evidence_policy) \u2014 never ask_grok()."
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "id": "canonical",
+  "title": "Canonical state",
+  "status": "frozen",
+  "statement": "Only MCGL commits. On this slice the only lawful commit is knowledge: an admitted correction is outstanding. Source does not move.",
+  "fields": [
+    {
+      "name": "kind",
+      "meaning": "knowledge \u2014 never source.mutation on this slice"
+    },
+    {
+      "name": "statement",
+      "meaning": "The fact now in the kernel"
+    },
+    {
+      "name": "grant_id",
+      "meaning": "The spent grant that authorized the projection"
+    },
+    {
+      "name": "hash",
+      "meaning": "Digest of the statement"
+    }
+  ],
+  "invariant": "state.committed is the only verb that changes canonical state. exchange.sealed is not that verb."
+}

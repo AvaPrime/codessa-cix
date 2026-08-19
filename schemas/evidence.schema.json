@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/AvaPrime/codessa-cix/schemas/evidence.schema.json",
+  "title": "Evidence",
+  "description": "A hashed, sourced envelope. Provenance is not optional. Trust is classified, never assumed.",
+  "type": "object",
+  "additionalProperties": true,
+  "required": [
+    "source",
+    "hash",
+    "trust",
+    "artifact_ref",
+    "payload"
+  ],
+  "properties": {
+    "source": {
+      "description": "adapter | model | kernel | human, plus name"
+    },
+    "hash": {
+      "description": "Canonical digest of the payload"
+    },
+    "trust": {
+      "description": "claimed < observed < attested"
+    },
+    "artifact_ref": {
+      "description": "What this evidence is about"
+    },
+    "payload": {
+      "description": "The recorded observation, not the decision"
+    }
+  },
+  "x-cix": {
+    "status": "frozen",
+    "invariant": "Unattested evidence cannot cross the ECL gate."
+  }
+}

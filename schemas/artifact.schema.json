@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/AvaPrime/codessa-cix/schemas/artifact.schema.json",
+  "title": "Artifact",
+  "description": "Versioned, hashed, never silently mutated. AIs produce proposals against artifacts. They do not own them.",
+  "type": "object",
+  "additionalProperties": true,
+  "required": [
+    "ref",
+    "hash",
+    "status"
+  ],
+  "properties": {
+    "ref": {
+      "description": "Stable locator on a substrate"
+    },
+    "hash": {
+      "description": "Content digest at this version"
+    },
+    "status": {
+      "description": "proposal | committed | rejected"
+    }
+  },
+  "x-cix": {
+    "status": "frozen",
+    "invariant": "A projection is not canonical state."
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "name": "codessa-cix",
+  "live_contracts": "https://codessa-cix.grok.me/contracts",
+  "primitive": "request_capability(capability, artifact, constraints, evidence_policy)",
+  "forbidden_primitive": "ask_grok()",
+  "frozen_contracts": [
+    "capability",
+    "intent",
+    "evidence",
+    "proposal",
+    "decision",
+    "grant",
+    "artifact",
+    "event",
+    "reflection",
+    "canonical"
+  ],
+  "commit_authority": "mcgl",
+  "canonical_verb": "state.committed",
+  "seal_verb": "exchange.sealed"
+}

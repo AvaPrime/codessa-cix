@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/AvaPrime/codessa-cix/schemas/intent.schema.json",
+  "title": "Intent",
+  "description": "An authorized participant requested capability X against artifact Y under contract Z.",
+  "type": "object",
+  "additionalProperties": true,
+  "required": [
+    "participant",
+    "capability",
+    "artifact",
+    "contract",
+    "evidence_policy",
+    "access"
+  ],
+  "properties": {
+    "participant": {
+      "description": "Verified identity, not a model name"
+    },
+    "capability": {
+      "description": "Registry id, not a vendor"
+    },
+    "artifact": {
+      "description": "Substrate + ref, optional"
+    },
+    "contract": {
+      "description": "Which frozen contract governs the request"
+    },
+    "evidence_policy": {
+      "description": "Minimum trust class the kernel will accept"
+    },
+    "access": {
+      "description": "mcp | api | sdk | ui \u2014 the edge, not the authority"
+    }
+  },
+  "x-cix": {
+    "status": "frozen",
+    "invariant": "CIX does not know this as ChatGPT asking Grok. It knows a capability request."
+  }
+}

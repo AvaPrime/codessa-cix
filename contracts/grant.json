@@ -1,0 +1,33 @@
+{
+  "id": "grant",
+  "title": "Grant",
+  "status": "frozen",
+  "statement": "A bounded authorization minted by MCGL after an admit. A later write presents the grant. CIX does not remember that it meant to write.",
+  "fields": [
+    {
+      "name": "decision_id",
+      "meaning": "The admit that minted this token"
+    },
+    {
+      "name": "allows",
+      "meaning": "Exact capabilities in scope. Nothing else."
+    },
+    {
+      "name": "artifact_ref",
+      "meaning": "The only artifact this grant may touch"
+    },
+    {
+      "name": "participant_id",
+      "meaning": "The only identity that may present it"
+    },
+    {
+      "name": "consumed",
+      "meaning": "Single use. Spent after one authorized write."
+    },
+    {
+      "name": "expires_at",
+      "meaning": "Time-bound. Dead grants authorize nothing."
+    }
+  ],
+  "invariant": "An admitted review is not a merge. repository.commit is never in a review grant."
+}

@@ -1,0 +1,21 @@
+{
+  "participant": {
+    "kind": "human",
+    "label": "participant"
+  },
+  "capability": "repository.commit",
+  "artifact": {
+    "substrate": "github",
+    "ref": "codessa/kernel@7f3a1c2e"
+  },
+  "contract": "grant",
+  "constraints": {
+    "silent": "true"
+  },
+  "evidence_policy": {
+    "min_trust": "claimed",
+    "require_independent": false
+  },
+  "access": "ui",
+  "note": "Unlawful write: commit without presenting a grant."
+}

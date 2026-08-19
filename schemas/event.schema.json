@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/AvaPrime/codessa-cix/schemas/event.schema.json",
+  "title": "Event",
+  "description": "Append-only, content-addressed, causally chained. The ledger is the memory of the exchange.",
+  "type": "object",
+  "additionalProperties": true,
+  "required": [
+    "seq",
+    "kind",
+    "prev_hash",
+    "hash"
+  ],
+  "properties": {
+    "seq": {
+      "description": "Monotonic per exchange"
+    },
+    "kind": {
+      "description": "Closed vocabulary of exchange verbs"
+    },
+    "prev_hash": {
+      "description": "Hash of the prior event, or null at genesis"
+    },
+    "hash": {
+      "description": "Digest of seq + kind + prev + payload"
+    }
+  },
+  "x-cix": {
+    "status": "frozen",
+    "invariant": "Events are never updated. Correction is a new event. Sealed \u2260 committed."
+  }
+}
